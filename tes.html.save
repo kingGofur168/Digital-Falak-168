@@ -1,0 +1,255 @@
+cd ~/storage/shared/AG/syamsul-lail
+git checkout --theirs tes.html
+git add .
+git commit -m "pakai versi GitHub untuk tes.html"
+git push
+<<<<<<< HEAD
+=======
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ripple Drops</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #05060d;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    touch-action: none;
+  }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .sound-btn {
+    position: fixed; top: 20px; right: 20px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #cfd6ff; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .sound-btn.active {
+    background: rgba(140,160,255,0.25);
+    border-color: rgba(180,200,255,0.6);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="sound-btn active" id="soundBtn">🔊</div>
+
+<script>
+/* ============ AUDIO ============ */
+let audioCtx = null, masterGain = null, soundOn = true;
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.3;
+  masterGain.connect(audioCtx.destination);
+}
+
+// Suara "plop" lembut: sine dengan pitch turun cepat
+function playPlop(freq = 400, vol = 0.15) {
+  if (!audioCtx || !soundOn) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(freq, now);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.4, now + 0.18);
+  gain.gain.setValueAtTime(vol, now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.start(now);
+  osc.stop(now + 0.25);
+}
+
+/* ============ CANVAS ============ */
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H, dpr = window.devicePixelRatio || 1;
+
+function resize() {
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#05060d';
+  ctx.fillRect(0, 0, W, H);
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ============ OBJEK ============ */
+const GROUND = () => H - 80; // garis tanah
+
+class Drop {
+  constructor() {
+    this.reset(true);
+  }
+  reset(initial = false) {
+    this.x = W * (0.15 + Math.random() * 0.7);
+    this.y = initial ? Math.random() * H * 0.5 : -40;
+    this.vy = 0;
+    this.gravity = 0.35 + Math.random() * 0.15;
+    this.bounce = 0.72 + Math.random() * 0.08;
+    this.radius = 6 + Math.random() * 4;
+    this.hue = 200 + Math.random() * 80; // biru → pink
+    this.trail = [];
+    this.delay = initial ? Math.floor(Math.random() * 120) : Math.floor(Math.random() * 60) + 30;
+  }
+  update() {
+    if (this.delay > 0) { this.delay--; return; }
+    this.vy += this.gravity;
+    this.y += this.vy;
+
+    // simpan jejak
+    this.trail.push({ x: this.x, y: this.y });
+    if (this.trail.length > 12) this.trail.shift();
+
+    // sentuh tanah
+    const ground = GROUND();
+    if (this.y + this.radius >= ground) {
+      this.y = ground - this.radius;
+      if (Math.abs(this.vy) > 1.2) {
+        ripples.push(new Ripple(this.x, ground, this.hue));
+        // pitch naik saat pantulan makin tinggi
+        const freq = 300 + Math.min(300, Math.abs(this.vy) * 30);
+        playPlop(freq, 0.08 + Math.min(0.12, Math.abs(this.vy) * 0.015));
+      }
+      this.vy = -this.vy * this.bounce;
+      // kalau pantulan sudah kecil, reset ke atas
+      if (Math.abs(this.vy) < 1.5) {
+        this.reset();
+      }
+    }
+  }
+  draw() {
+    if (this.delay > 0) return;
+
+    // jejak ekor (fade)
+    for (let i = 0; i < this.trail.length; i++) {
+      const p = this.trail[i];
+      const a = (i / this.trail.length) * 0.4;
+      const r = this.radius * (i / this.trail.length) * 0.8;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${this.hue}, 90%, 75%, ${a})`;
+      ctx.fill();
+    }
+
+    // bola utama dengan glow
+    ctx.save();
+    ctx.shadowBlur = 25;
+    ctx.shadowColor = `hsla(${this.hue}, 100%, 70%, 0.9)`;
+    const grad = ctx.createRadialGradient(
+      this.x - this.radius * 0.3, this.y - this.radius * 0.3, 0,
+      this.x, this.y, this.radius
+    );
+    grad.addColorStop(0, `hsla(${this.hue}, 100%, 92%, 1)`);
+    grad.addColorStop(0.6, `hsla(${this.hue}, 90%, 70%, 1)`);
+    grad.addColorStop(1, `hsla(${this.hue}, 90%, 55%, 0.9)`);
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+class Ripple {
+  constructor(x, y, hue) {
+    this.x = x;
+    this.y = y;
+    this.hue = hue;
+    this.r = 4;
+    this.life = 1;
+  }
+  update() {
+    this.r += 2.5;
+    this.life -= 0.018;
+  }
+  draw() {
+    if (this.life <= 0) return;
+    ctx.beginPath();
+    // riak sebagai elips (perspektif dari atas)
+    ctx.ellipse(this.x, this.y, this.r, this.r * 0.28, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `hsla(${this.hue}, 100%, 80%, ${this.life * 0.6})`;
+    ctx.lineWidth = 2 * this.life;
+    ctx.stroke();
+  }
+}
+
+// Inisialisasi
+const drops = [];
+for (let i = 0; i < 4; i++) drops.push(new Drop());
+
+const ripples = [];
+
+/* ============ LOOP ============ */
+function loop() {
+  // fade trail halus
+  ctx.fillStyle = 'rgba(5,6,13,0.16)';
+  ctx.fillRect(0, 0, W, H);
+
+  // garis tanah samar
+  ctx.beginPath();
+  ctx.moveTo(0, GROUND());
+  ctx.lineTo(W, GROUND());
+  ctx.strokeStyle = 'rgba(140,160,255,0.08)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // update & gambar riak
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    ripples[i].update();
+    ripples[i].draw();
+    if (ripples[i].life <= 0) ripples.splice(i, 1);
+  }
+
+  // update & gambar drops
+  for (const d of drops) {
+    d.update();
+    d.draw();
+  }
+
+  requestAnimationFrame(loop);
+}
+loop();
+
+/* ============ KONTROL SUARA ============ */
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.addEventListener('click', async () => {
+  initAudio();
+  if (audioCtx.state === 'suspended') await audioCtx.resume();
+  soundOn = !soundOn;
+  soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  soundBtn.classList.toggle('active', soundOn);
+});
+
+// Aktifkan audio saat interaksi pertama
+function firstTouch() {
+  initAudio();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  window.removeEventListener('touchstart', firstTouch);
+  window.removeEventListener('click', firstTouch);
+}
+window.addEventListener('touchstart', firstTouch);
+window.addEventListener('click', firstTouch);
+</script>
+</body>
+</html>
+>>>>>>> 882b42ede8c099cd4527008db6ae02e6d46a257a
