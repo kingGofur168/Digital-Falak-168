@@ -207,15 +207,8 @@ function hisabIM(data) {
   const BT13 = (-110 / 3600) * sin(Ab + m);
   const BT14 = (-55 / 3600) * sin(2 * Fb - 2 * Db);
 
-  const Cb =
-    BT1 + BT2 + BT3 + BT4 +
-    BT5 + BT6 + BT7 + BT8 +
-    BT9 + BT10 + BT11 + BT12 +
-    BT13 + BT14;
-
-  const Mo =
-    Mb + Cb + Kp + Kpp - 20.47 / 3600;
-
+  const Cb = BT1 + BT2 + BT3 + BT4 + BT5 + BT6 + BT7 + BT8 + BT9 + BT10 + BT11 + BT12 + BT13 + BT14;
+  const Mo = Mb + Cb + Kp + Kpp - 20.47 / 3600;
   const Ap = Ab + BT2 + BT3 + BT5;
 
   const Lp =
@@ -236,23 +229,17 @@ function hisabIM(data) {
     sin(x)
   );
 
-  const PTc = acos(
+  let PTc = acos(
     cos(Mo) *
     cos(Lp) /
     cos(c)
   );
 
+  if (Mo >= 0 && Mo < 180) {PTc = PTc;} else if (Mo >= 180 && Mo < 360) {PTc = 360 - PTc;}
+
   const tc = (PT - PTc) + t;
-
-  const hc = asin(
-    sin(lat) * sin(c) +
-    cos(lat) * cos(c) * cos(tc)
-  );
-
-  const p =
-    (384401 * (1 - 0.0549 ** 2)) /
-    (1 + 0.0549 * cos(Ap + BT1));
-
+  const hc = asin(sin(lat) * sin(c) + cos(lat) * cos(c) * cos(tc));
+  const p = (384401 * (1 - 0.0549 ** 2)) / (1 + 0.0549 * cos(Ap + BT1));
   const pp = p / 384401;
   const HP = 0.9507 / pp;
   const SDc = (0.5181 / pp) / 2;
@@ -285,37 +272,24 @@ function hisabIM(data) {
     cos(Math.abs(Azc - Az))
   );
 
-  const Cw =
-    (1 - cos(AL)) * SDc * 60;
-
-  const EL =
-    acos(
-      cos(Mo - Sp) * cos(Lp)
-    );
-
+  const Cw = (1 - cos(AL)) * SDc * 60;
+  const EL = acos(cos(Mo - Sp) * cos(Lp));
   const FIa = acos(-cos(EL));
   const FI = (1 + cos(FIa)) / 2;
   const Ms = Ghurub + Dc;
 
-  const formatJam = jam => {
-    jam = ((jam % 24) + 24) % 24;
-
-    const j = Math.floor(jam);
-    const menit = Math.floor((jam - j) * 60);
-    const detik = Math.round(
-      (((jam - j) * 60) - menit) * 60
-    );
-
+  const formatJam = jam => {jam = ((jam % 24) + 24) % 24;
+    const j = Math.floor(jam); const menit = Math.floor((jam - j) * 60);
+    const detik = Math.round((((jam - j) * 60) - menit) * 60);
     return `${String(j).padStart(2, "0")}:${String(menit).padStart(2, "0")}:${String(detik).padStart(2, "0")}`;
   };
 
   const namaHari = ["Sabtu", "Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
-
-const namaPasaran = [ "Wage", "Kliwon", "Legi", "Pahing", "Pon"];
+  const namaPasaran = [ "Wage", "Kliwon", "Legi", "Pahing", "Pon"];
+  const namaBulanMasehi = ["Desember", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November"];
 
   return {
     metode: "Irsyadul Murid",
-
     html: `
   <div class="hisab-list">
 
@@ -355,9 +329,8 @@ const namaPasaran = [ "Wage", "Kliwon", "Legi", "Pahing", "Pon"];
     <div class="row"><span>D</span><span>${D}</span></div>
     <div class="row"><span>E</span><span>${E}</span></div>
 
-    <div class="row"><span>Tanggal Masehi</span><span>${tglM}-${blnM}-${thnM}</span></div>
-    <div class="row"><span>Hari</span><span>${namaHari[hari]}</span></div>
-    <div class="row"><span>Pasaran</span><span>${namaPasaran[pasaran]}</span></div>
+    <div class="tbl"><span>Tanggal Ijtima</span><span>${tglM} ${namaBulanMasehi[blnM]} ${thnM}</span></div>
+    <div class="tbl"><span>Hari</span><span>${namaHari[hari]} ${namaPasaran[pasaran]}</span></div>
 
     <div class="row"><span>B</span><span>${Bm}</span></div>
     <div class="row"><span>JD Hilal</span><span>${JDm.toFixed(6)}</span></div>
@@ -422,7 +395,7 @@ const namaPasaran = [ "Wage", "Kliwon", "Legi", "Pahing", "Pon"];
     <div class="row"><span>s.d.c</span><span>${SDc.toFixed(6)}°</span></div>
     <div class="row"><span>P</span><span>${Pm.toFixed(6)}°</span></div>
     <div class="row"><span>Ref</span><span>${Ref.toFixed(6)}°</span></div>
-    <div class="row"><span>hc'</span><span>${hc2.toFixed(6)}°</span></div>
+    <div class="row"><span>Irtifa' Hilal Mar'i</span><span>${keDMS(hc2)}</span></div>
 
     <div class="row"><span>Az</span><span>${Az.toFixed(6)}°</span></div>
     <div class="row"><span>Azc</span><span>${Azc.toFixed(6)}°</span></div>

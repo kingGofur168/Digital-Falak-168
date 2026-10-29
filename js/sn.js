@@ -35,11 +35,11 @@ function hisabSN(data) {
   const y2 = [[1, 283.983], [2, 0.000], [3, 25.817], [4, 51.633], [5, 77.433], [6, 103.267], [7, 129.083], [8, 154.900], [9, 180.717], [10, 206.533], [11, 232.350], [12, 258.167]];
   const z2 = [[1, 320.167], [2, 0.000], [3, 29.100], [4, 58.217], [5, 87.317], [6, 116.433], [7, 145.533], [8, 174.633], [9, 203.750], [10, 232.850], [11, 261.950], [12, 291.067]];
 
-  let aB = v2.find(([batas]) => bulan <= batas)?.[1] || "0";
-  let hB = w2.find(([batas]) => bulan <= batas)?.[1] || "0";
-  let wB = x2.find(([batas]) => bulan <= batas)?.[1] || "0";
-  let kB = y2.find(([batas]) => bulan <= batas)?.[1] || "0"
-  let mB = z2.find(([batas]) => bulan <= batas)?.[1] || "0";
+  let aB = v2.find(([batas]) => bulan <= batas)?.[1] || 0;
+  let hB = w2.find(([batas]) => bulan <= batas)?.[1] || 0;
+  let wB = x2.find(([batas]) => bulan <= batas)?.[1] || 0;
+  let kB = y2.find(([batas]) => bulan <= batas)?.[1] || 0;
+  let mB = z2.find(([batas]) => bulan <= batas)?.[1] || 0;
   
   let ta = (aj + ab + aB) % 168,
       th = (hj + hb + hB) % 360,
@@ -203,7 +203,7 @@ function hisabSN(data) {
                 </div>
                 <div class="row">
                     <span>28. Saatu Fadl al-Thulain</span>
-                    <span>${keJMSSelisih(sft)}</span>
+                    <span>${menitKeMS(sft)}</span>
                 </div>
                 <div class="tbl">
                     <span>29. Alamah Muadalah Lokal</span>

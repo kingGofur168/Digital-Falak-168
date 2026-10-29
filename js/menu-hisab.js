@@ -368,6 +368,10 @@ function prosesHisab() {
         case "mk":
             hasil = hisabMK(data);
             break;
+        
+        case "im":
+            hasil = hisabIM(data);
+            break;
 
         default:
             return;

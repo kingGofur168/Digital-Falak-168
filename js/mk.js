@@ -22,7 +22,7 @@ function hisabMK(data) {
         ${row("8. Ta'dil Markaz", keDMS(tadilMarkaz))}
         ${tbl("9. Al-budu Goer Muadalah", keDMS(bgm))}
         ${row("10. Ta'dil Wasath", keDMS(tadilWasath))}
-        ${tbl("11. Muqowwam Syams", keDMS(ms))}
+        ${tbl("11. Muqowwam Syams", keBurujDMS(ms))}
         ${row("12. Ta'dil Ayyam", menitKeMS(tadilAyyam))}
         ${tbl("13. Al-budu Al-muadalah", keDMS(bm))}
         ${row("14. Hisshoh Saah", keDMS(hissohSaah))}
