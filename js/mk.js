@@ -6,7 +6,11 @@ function hisabMK(data) {
   const lookupTadilayyam = [[355,0.050],[350,0.050],[345,0.033],[340,0.017],[335,0.017],[330,0],[325,0],[320,0],[315,0],[310,0.017],[305,0.017],[300,0.033],[295,0.050],[290,0.067],[285,0.083],[280,0.100],[275,0.117],[270,0.150],[265,0.167],[260,0.183],[255,0.217],[250,0.233],[245,0.250],[240,0.267],[235,0.267],[230,0.283],[225,0.283],[220,0.283],[215,0.283],[210,0.283],[205,0.267],[200,0.267],[195,0.250],[190,0.233],[185,0.217],[180,0.217],[175,0.200],[170,0.183],[165,0.187],[160,0.150],[155,0.133],[150,0.117],[145,0.117],[140,0.110],[135,0.100],[130,0.100],[125,0.083],[120,0.100],[115,0.100],[110,0.100],[105,0.117],[100,0.117],[95,0.133],[90,0.133],[85,0.150],[80,0.150],[75,0.167],[70,0.167],[65,0.183],[60,0.183],[55,0.183],[50,0.183],[45,0.183],[40,0.167],[35,0.167],[30,0.150],[25,0.150],[20,0.133],[15,0.117],[10,0.100],[5,0.083],[0,0.067]];
   const lookupHissohsaah = [[355,2.200],[350,2.200],[345,2.200],[340,2.183],[335,2.167],[330,2.150],[325,2.133],[320,2.117],[315,2.100],[310,2.100],[305,2.067],[300,2.050],[295,2.033],[290,2.017],[285,2.000],[280,1.983],[275,1.983],[270,1.967],[265,1.933],[260,1.917],[255,1.900],[250,1.883],[245,1.867],[240,1.850],[235,1.833],[230,1.800],[225,1.800],[220,1.783],[215,1.767],[210,1.767],[205,1.750],[200,1.750],[195,1.750],[190,1.750],[185,1.750],[180,1.750],[175,1.750],[170,1.767],[165,1.767],[160,1.783],[155,1.800],[150,1.817],[145,1.833],[140,1.833],[135,1.867],[130,1.883],[125,1.900],[120,1.917],[115,1.933],[110,1.950],[105,1.983],[100,2.017],[95,2.033],[90,2.050],[85,2.067],[80,2.083],[75,2.100],[70,2.117],[65,2.133],[60,2.150],[55,2.167],[50,2.167],[45,2.167],[40,2.183],[35,2.200],[30,2.200],[25,2.200],[20,2.200],[15,2.217],[10,2.217],[5,2.217],[0,2.217]];
   const findVal = (arr, val) => arr.find(([min]) => val >= min)?.[1] ?? 0;
-  const y = data.tahun, m = data.bulan, mb = y % 10, mj = y - mb, kb = m - 2 < 0 ? m + 10 : m - 2, kt = m == 12 ? mb - 1 : mb;
+  const y = data.tahun, m = data.bulan, 
+    mb = y % 10, 
+    mj = y - mb, 
+    kb = m - 2 < 0 ? m + 10 : m - 2, 
+    kt = m == 12 ? mb - 1 : mb;
   let ta = (55.225 + mj * 4.0083 + kt * 104.808 + kb * 36.733) % 168, tw = (157.200 + mj * 25.28 + kt * 349.28 + kb * 29.1) % 360, tk = Math.round((184.217 + mj * 21.8 + kt * 309.8 + kb * 25.817) % 360), tm = Math.round((73.783 + mj * 25.2667 + kt * 349.267 + kb * 29.1) % 360); tk = Math.max(0, Math.min(tk, lookupTadilKhosoh.length - 1)); tm = Math.max(0, Math.min(tm, lookupTadilMarkaz.length - 1)); let tadilKhosoh = lookupTadilKhosoh[tk], tadilMarkaz = lookupTadilMarkaz[tm], bgm = tadilMarkaz + tadilKhosoh, tadilWasath = bgm * 5 / 60 + tadilMarkaz, ms = tw - tadilWasath, tadilAyyam = findVal(lookupTadilayyam, Math.round(ms)), bm = bgm - tadilAyyam, hissohSaah = findVal(lookupHissohsaah, tk), tadilAlamah = bm * hissohSaah, alamahTGR = ta - tadilAlamah < 0 ? ta - tadilAlamah + 168 : ta - tadilAlamah, yi = Math.floor(Math.trunc(alamahTGR / 24)) % 7, ii = yi + 1, sig = alamahTGR % 24, mig = 24 - sig, irtifaHilal = mig / 2, elongasi = 0.51 * mig + 0.8, kriteria = data.kriteria, hm = (syarat, idx) => hariList[(idx + (syarat ? 0 : 1)) % 7], jthab = kriteria <= 1 ? hm(irtifaHilal >= 2, ii) : kriteria <= 2 ? hm(irtifaHilal >= 3, ii) : kriteria <= 3 ? hm(irtifaHilal >= 2 && mig >= 8, ii) : hm(irtifaHilal >= 3 && elongasi >= 6.4, ii), sk = kriteria <= 1 ? '2°' : kriteria <= 2 ? '3°' : kriteria <= 3 ? '2°, Umur Hilal 8 Jam' : '3°, Elongasi 6.4', row = (label, val) => `<div class="row"><span>${label}</span><span>${val}</span></div>`, tbl = (label, val) => `<div class="tbl"><span>${label}</span><span>${val}</span></div>`;
   return {
     metode: "Al-Mukhtashor",
@@ -16,11 +20,12 @@ function hisabMK(data) {
         ${row("2. Tahun Satuan", mb)}
         ${row("3. Koreksi Bulan", kb)}
         ${row("4. Koreksi Tahun Satuan", kt)}
-        ${tbl("5. Harokat Khossoh", keDMS(tk))}
+        ${tbl("5. Harokat Khossoh", keBurujDMS(tk))}
         ${row("6. Ta'dil Khossoh", keDMS(tadilKhosoh))}
-        ${tbl("7. Harokat Markaz", keDMS(tm))}
+        ${tbl("7. Harokat Markaz", keBurujDMS(tm))}
         ${row("8. Ta'dil Markaz", keDMS(tadilMarkaz))}
         ${tbl("9. Al-budu Goer Muadalah", keDMS(bgm))}
+        ${row("10. Harokatat Wasth", keBurujDMS(tw))}
         ${row("10. Ta'dil Wasath", keDMS(tadilWasath))}
         ${tbl("11. Muqowwam Syams", keBurujDMS(ms))}
         ${row("12. Ta'dil Ayyam", menitKeMS(tadilAyyam))}

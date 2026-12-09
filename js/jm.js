@@ -267,7 +267,7 @@ function hisabJM(data) {
       <div class="tbl"><span>67. Cahaya Hilal </span><span>${HisabHilal.keDMS(d.nurulHilal)}</span></div>
       <div class="tbl"><span>68. Umur Hilal </span><span>${HisabHilal.keHMS(d.umurHilal)}</span></div>
       <div class="tbl"><span>69. Lama Hilal </span><span>${d.lamaHilal>0?HisabHilal.keHMS(d.lamaHilal):'00:00:00'}</span></div>
-      <div class="tbl"><span>70. Kriteria Imkan Rukyat </span><span>${d.kriteria === 1 ? 'Irtifa\' 2°' : d.kriteria === 2 ? 'Irtifa\' 2° Umur Hilal 6 jam' : d.kriteria === 3 ? 'Irtifa\' 2° Umur Hilal 8 jam' : 'Irtifa\' 3° Elongasi 6.4°'}</span></div>
+      <div class="tbl"><span>70. Kriteria Imkan Rukyat </span><span>${d.kriteria === 1 ? 'Irtifa\' 2°' : d.kriteria === 2 ? 'Irtifa\' 3°' : d.kriteria === 3 ? 'Irtifa\' 2° Umur Hilal 8 jam' : 'Irtifa\' 3° Elongasi 6.4°'}</span></div>
       <div class="tbl"><span>71. Status Imkan </span><span>${d.imkan ? 'Terpenuhi' : 'Tidak Terpenuhi'}</span></div>
       </div>
       <span class="sub">Ringkasan</span>
