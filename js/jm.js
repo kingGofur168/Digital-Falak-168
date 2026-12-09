@@ -1,5 +1,5 @@
 function hisabJM(data) {
-    let bln = data.bulan, thn = data.tahun, tinggi = data.altitude, kriteria = data.kriteria, latSet = data.latitude, lonSet = data.longitude, zona = 7, lat = desKeDMS(latSet),lon=desKeDMS(lonSet);   
+    let bln = data.bulan, thn = data.tahun, tinggi = data.altitude, kriteria = data.kriteria, latSet = data.latitude, lonSet = data.longitude, zona = 7, lat = desKeDMS(latSet),lon=desKeDMS(lonSet), tz=7;   
     class HisabHilal { static d2r = Math.PI/180; static r2d = 180/Math.PI; static sinD(d) { return Math.sin(d*this.d2r); } static cosD(d) { return Math.cos(d*this.d2r); }static tanD(d) { return Math.tan(d*this.d2r); } static asinD(v) { return Math.asin(v)*this.r2d; } static acosD(v) { return Math.acos(Math.max(-1,Math.min(1,v)))*this.r2d; } static atan2D(y,x) { return Math.atan2(y,x)*this.r2d; } static norm(a) { return a-360*Math.floor(a/360); } static tanggalKeJD(thn, bln, hari) {if(bln<=2){thn--;bln+=12;} const A=Math.floor(thn/100), B=2-A+Math.floor(A/4); return Math.floor(365.25*(thn+4716))+Math.floor(30.6001*(bln+1))+hari+B-1524.5; } static jdKeTanggal(jd) { jd+=0.5; const Z=Math.floor(jd), F=jd-Z; let A; if(Z<2299161)A=Z; else{const a=Math.floor((Z-1867216.25)/36524.25);A=Z+1+a-Math.floor(a/4);} const B=A+1524, C=Math.floor((B-122.1)/365.25), D=Math.floor(365.25*C); const E=Math.floor((B-D)/30.6001), hari=B-D-Math.floor(30.6001*E)+F; const bulan=E<14?E-1:E-13, tahun=bulan>2?C-4716:C-4715; return{tahun,bulan,hari}; }static deltaT(thn) { if(thn>=2005&&thn<=2050){const t=thn-2000;return 62.92+0.32217*t+0.005589*t*t;} if(thn>=1900&&thn<=2005){const u=(thn-1900)/100;return 0.297*u-0.02+0.025184*u*u-0.181133*u*u*u;} const r=(thn-2000)/100;return 62.92+32*r*r;}
 
     // Mengembalikan JDE + detail
@@ -73,16 +73,16 @@ function hisabJM(data) {
 
     let imkan = false;
     switch (kriteria) {
-        case '1': 
+        case 1: 
             imkan = (ijtSebelum && tinggiMari >= 2);
             break;
-        case '2': 
+        case 2: 
             imkan = (ijtSebelum && tinggiMari >= 3);
             break;
-        case '3': 
+        case 3: 
             imkan = (ijtSebelum && tinggiMari >= 2 && umur >= 8);
             break;
-        case '4':
+        case 4:
             imkan = (ijtSebelum && tinggiMari >= 3 && elong >= 6.4);
             break;
         default:
@@ -247,7 +247,7 @@ function hisabJM(data) {
       <div class="tbl"><span>49. Hari Ijtima </span><span>${d.ijtimak.hari} ${d.ijtimak.pasaran}</span></div>
     
       <div class="row"><span>50. Waktu Terbit </span><span>${d.ghurub.sunrise!==null?HisabHilal.keHMS(d.ghurub.sunrise-7):'N/A'} ${d.zonaNama}</span></div>
-      <div class="tbl"><span>51. Waktu Terbenam </span><span>${HisabHilal.keHMS(d.ghurub.sunset-7)} ${d.zonaNama}</span></div>
+      <div class="tbl"><span>51. Waktu Terbenam </span><span>${HisabHilal.keHMS(d.ghurub.sunset)} ${d.zonaNama}</span></div>
       <div class="row"><span>52. Asensio Rekta Matahari </span><span>${HisabHilal.keHMS(d.matahari.ra/15)}</span></div>
       <div class="row"><span>53. Deklinasi Matahari </span><span>${HisabHilal.keDMS(d.matahari.dec)}</span></div>
       <div class="row"><span>54. Azimut Matahari </span><span>${HisabHilal.keDMS(d.matahari.az)}</span></div>
