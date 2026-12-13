@@ -330,6 +330,7 @@ function prosesHisab() {
         longitude: Number(localStorage.getItem("lon")) || 0,
         ihtiyat: Number(localStorage.getItem('ihtiyat')) || 0,
         altitude: Number(localStorage.getItem("altitude")) || 0,
+        zona: 7,
         useAltitude: localStorage.getItem("use_altitude") === "true"
     };
 
