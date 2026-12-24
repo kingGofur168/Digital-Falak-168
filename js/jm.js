@@ -193,10 +193,6 @@ function hisabJM(data) {
       hasil: d,
       html: `
     <div class="hisab-list">
-      <div class="tbl"><span>1. zonq </span><span>${zona}</span></div>
-      <div class="row"><span>2. lat </span><span>${latSet}</span></div>
-      <div class="row"><span>2. lon </span><span>${lonSet}</span></div>
-    
       <div class="tbl"><span>1. JD Perkiraan </span><span>${d.jdPerkiraan.toFixed(6)}</span></div>
       <div class="row"><span>2. Jumlah Konjungsi </span><span>${d.k} Kali Ijtimak</span></div>
     

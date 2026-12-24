@@ -373,6 +373,10 @@ function prosesHisab() {
         case "im":
             hasil = hisabIM(data);
             break;
+        
+        case "elp":
+            hasil = hisabELP(data);
+            break;
 
         default:
             return;

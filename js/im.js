@@ -1,10 +1,10 @@
 function hisabIM(data) {
   const thn = data.tahun,
         bln = data.bulan,
-        lat = data.latitude,
-        lon = data.longitude,
-        TT = data.altitude,
-        kriteria = data.kriteria,
+        lat = data.latitude || -6.1,
+        lon = data.longitude || 106.614,
+        TT = data.altitude || 0,
+        kriteria = data.kriteria || 3,
         TZ = 7;
 
   let Y = bln === 1 ? thn - 1 : thn;
