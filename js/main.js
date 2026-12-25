@@ -853,6 +853,7 @@ const themeValue = document.getElementById("themeValue");
 
 // ambil dari storage
 let theme = localStorage.getItem("theme") || "dark";
+applyTheme(theme);
 
 // terapkan saat load
 applyTheme(theme);
@@ -865,25 +866,24 @@ openTheme.addEventListener("click", () => {
 
 // fungsi utama
 function applyTheme(mode) {
+  // ini kuncinya: class dipasang ke <html>, bukan <body>
+  document.documentElement.classList.toggle("light", mode === "light");
+
   if (mode === "light") {
-    document.body.classList.add("light");
     themeDesc.textContent = "Terang";
     themeValue.className = "bi bi-sun";
   } else {
-    document.body.classList.remove("light");
     themeDesc.textContent = "Gelap";
     themeValue.className = "bi bi-moon";
   }
   localStorage.setItem("theme", mode);
 }
 
-/* ===============================
-   RESET (opsional)
-================================ */
 function resetTheme() {
   applyTheme("dark");
 }
 
+/* Lokasi */
 async function tampilkanNamaLokasi(lokasi) {
   const el = document.getElementById("namaLokasi");
 
@@ -935,13 +935,13 @@ async function tampilkanNamaLokasi(lokasi) {
     let hasil = "";
 
     if (desa) {
-      hasil += `Desa ${desa}`;
+      hasil += `Des. ${desa}`;
     }
 
     if (kecamatan) {
-      hasil += hasil ? ` Kecamatan ${kecamatan}` : `Kec. ${kecamatan}`;
+      hasil += hasil ? ` Kec. ${kecamatan}` : `Kec. ${kecamatan}`;
     }
-
+/*
     if (kabupaten) {
       hasil += hasil ? ` ${kabupaten}` : `Kab. ${kabupaten}`;
     }
@@ -949,7 +949,7 @@ async function tampilkanNamaLokasi(lokasi) {
     if (provinsi) {
       hasil += hasil ? `, ${provinsi}` : provinsi;
     }
-
+*/
     el.textContent =
       hasil || data.display_name || "Lokasi tidak ditemukan";
 

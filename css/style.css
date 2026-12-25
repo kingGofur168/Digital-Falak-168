@@ -5,30 +5,33 @@
 }
 
 :root {
-  --bkg-color-aslK: #E3A127;
-  --clr-aslK: #E3A127;
-  --clr-gold: #ff9800;
-  --before-aslK: #ff9800;
-  --hover-aslK: #e68900;  
-  --bg:#031219;/**/
-  --card:#13181C;
-  --bg-footer:#031219;
-  --text:#e6edf3;
-  --muted:#9da7bb;
-  --accent:#2ea043;
-  --primary: #1a5f7a;
-  --primary-dark: #0d3b4d;
-  --dark: #1a202c;
-  --paper: #fefcf0;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  --transition: all 0.3s ease;
-  --hover-aslB: #0056b3;
-  --before-aslB: #007bfe;
-  --clr-aslB: #007bff;
-  --clr-poek: #333333;
-  --light: #f7f7f7;
-  --border: #999999;
+  color-scheme:dark; 
+  --bg:#0b1513;
+  --card:#13221f;
+  --bg-footer:#0b1513;
+  --text:#e6f2ee;
+  --muted:#8fa9a1;
+  --accent:#19b39a;
+  --line:#284039;
+  --acc:#19b39a;
+  --on:#04201a;
+  --soft:#12342d
 }
+
+:root.light {
+  color-scheme:light;
+  --bg:#f2f6f5;
+  --card:#fff;
+  --bg-footer:#f2f6f5;
+  --text:#13241f;
+  --muted:#5c726c;
+  --accent:#00806c;
+  --line:#d8e4e0;
+  --acc:#00806c;
+  --on:#fff;
+  --soft:#e2f7f1
+}
+
 :root {
     --default-font: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto,
         "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif,
@@ -83,26 +86,12 @@ body {
   position: relative;
   margin-left: auto;
 }
-.header-menu-btn {
-  background: none;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  color: #e0e0e0;
-  padding: 8px 10px;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-}
 
-.header-menu-btn:hover {
-  background: rgba(124, 77, 255, 0.1);
-  color: #7c4dff;
-}
 .sholat-list .row{
   display:flex;
   justify-content:space-between;
   padding:6px 0;
-  border-bottom:1px solid rgba(255,255,255,0.1);
+  border-bottom:1px solid var(--line);
   font-size:15px;
   font-weight: 700;
 }
@@ -110,11 +99,11 @@ body {
   border-bottom:none;
 }
 .sholat-list b{
-  color:#ffffff;
+  color:var(--text);
 }
 
 .sholat-list .row.next{
-  color: #ffffff;
+  color: var(--text);
 }
 .sholat-list .row.next b{
   color:var(--accent);
@@ -124,12 +113,14 @@ body {
   text-align:center;
   font-size:16px;
   padding: 16px;
+  color:var(--text);
 }
 
 .countdown strong {
   display:block;
   font-size:22px;
   margin-top:4px;
+  color:var(--text);
 }
 /* === KALENDER === */
 .calendar-card {
@@ -185,7 +176,6 @@ body {
 .day-name {
   text-align: center;
   font-weight: 600;
-  color: #ddd;
   font-size: 16px;
 }
 
@@ -251,13 +241,9 @@ body {
 }
 
 .day.today {
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1.5px solid var(--line);
 }
 
-.day.today .hijri,
-.day.today .pasaran{
-  color:#eafff1;
-}
 .day.prev-month, .day.next-month{
   background:#0b0f14;
   opacity:0.4;
@@ -273,7 +259,7 @@ body {
   display:flex;
   justify-content:space-around;
   padding:10px 0;
-  border-top:1px solid rgba(255,255,255,0.1);
+  border-top:1px solid var(--line);
 }
 @media (min-width: 768px) {
   .footer {
@@ -299,11 +285,11 @@ body {
 }
 .footer .menu.active,
 .footer .menu:hover {
-  color: var(--clr-aslK);
+  color: var(--acc);
 }
 .footer .menu.active,
 .footer .menu a:hover {
-  color: var(--clr-aslK);
+  color: var(--acc);
 }
 
 .settings-container {
@@ -322,9 +308,6 @@ body {
 .settings-container.show {
   transform: translateY(0);
   opacity: 1;
-}
-body.light .settings-container {
-  background: var(--light);
 }
 @keyframes slideUp {
   from{
@@ -353,10 +336,7 @@ body.light .settings-container {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
   background: var(--bg);
 }
-body.light .settings-header {
-  background: var(--light);
-  color: var(--clr-poek);
-}
+
 .settings-header .back-btn {
   display: flex;
   align-items: center;
@@ -370,9 +350,6 @@ body.light .settings-header {
   cursor: pointer;
   transition: all 0.2s ease;
   color: var(--text);
-}
-body.light .settings-header .back-btn {
-  color: var(--clr-poek);
 }
 .settings-header .back-btn:hover {
   background: rgba(0, 0, 0, 0.05);
@@ -404,10 +381,6 @@ body.light .settings-header .back-btn {
   margin-bottom: 10px;
   font-size: .9rem;
 }
-body.light .settings-item {
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .02);
-}
 .settings-item:last-child {
   border-bottom:none;
 }
@@ -420,10 +393,7 @@ body.light .settings-item {
   padding:6px 16px;
   font-size:12px;
   font-weight:600;
-  color:var(--clr-gold);
-}
-body.light .settings-section-title {
-  color:var(--clr-aslB);
+  color:var(--acc);
 }
 
 .settings-text {
@@ -435,41 +405,32 @@ body.light .settings-section-title {
   font-size:14px;
   font-weight:500;
 }
-body.light .settings-text strong {
-  color: var(--clr-poek);
-}
 .settings-text span {
   font-size:12px;
   color:var(--muted);
   margin-top:2px;
 }
-body.light .settings-text span {
-  color: #444444;
-}
+
 .settings-value {
   font-size:13px;
-  color: var(--clr-aslK);
+  color: var(--acc);
   display:flex;
   align-items:center;
   gap:6px;
 }
-body.light .settings-value {
-  color: var(--clr-aslB);
-}
+
 .settings-value i {
   font-size:14px;
   opacity:.6;
 }
 
 .settings-switch {
-  background: #1f2933;
+  background: var(--soft);
   border-radius:999px;
   padding:4px 10px;
   font-size:12px;
 }
-body.light .settings-switch {
-  background: #eaeaea;
-}
+
 .sheet {
   position: fixed;
   bottom: -100%;
@@ -480,19 +441,13 @@ body.light .settings-switch {
   padding: 16px;
   transition: .3s;
   z-index: 999;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--line);
 }
-body.light .sheet {
-  border-top: 1px solid rgba(0, 0, 0, 0.07);
-  background: var(--light);
-}
+
 .sheet.show { bottom:0 }
 .sheet-option {
   padding:14px;
   color:#fff;
-}
-body.light .sheet-option {
-  color:#111;
 }
 
 .sheet-option:active {
@@ -507,18 +462,14 @@ body.light .sheet-option {
   border-bottom: 1px solid rgba(255,255,255,0.1);
   font-weight: 600;
 }
-body.light .sheet-header {
-  border-bottom: 1px solid rgba(0,0,0,0.2);
-}
+
 .sheet-header .sheet-close {
   background: transparent;
   border: none;
   color: #fff;
   cursor: pointer;
 }
-body.light .sheet-header .sheet-close {
-  color: #111;
-}
+
 .hisab-container {
   position: fixed;
   inset: 0;
@@ -589,19 +540,12 @@ body.light .sheet-header .sheet-close {
     margin:0 37%;
   }
 }
-
-body.light .hisab-panel {
-  background: var(--light);
-}
 .hisab-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 14px 16px;
   border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-body.light .hisab-header {
-  border-bottom: 1px solid rgba(0,0,0,0.2)
 }
 
 .hisab-header .back-btn {
@@ -610,17 +554,11 @@ body.light .hisab-header {
   border: none;
   font-size: 1.25rem;
 }
-body.light .hisab-header .back-btn {
-  color: var(--clr-poek)
-}
 .hisab-header h3 {
   margin: 0;
   font-size: 16px;
   color: #fff;
   font-weight: 600;
-}
-body.light .hisab-header h3 {
-  color: var(--clr-poek);
 }
 .btn-close {
   background: none;
@@ -629,19 +567,12 @@ body.light .hisab-header h3 {
   color: #fff;
   cursor: pointer;
 }
-body.light .btn-close {
-  color: var(--clr-poek);
-}
 .hisab-tabs {
   display: flex;
   gap: 22px;
   padding: 10px 16px 0;
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
-body.light .hisab-tabs {
-  border-bottom: 1px solid rgba(0,0,0,0.2);
-}
-
 .hisab-tabs .tab {
   background: none;
   border: none;
@@ -650,16 +581,9 @@ body.light .hisab-tabs {
   padding-bottom: 8px;
   cursor: pointer;
 }
-body.light .hisab-tabs .tab {
-  color: var(--clr-poek);
-}
 .hisab-tabs .tab.active {
-  color: var(--clr-gold);
-  border-bottom: 2px solid var(--clr-gold);
-}
-body.light .hisab-tabs .tab.active {
-  color: var(--clr-aslB);
-  border-bottom: 2px solid var(--clr-aslB);
+  color: var(--acc);
+  border-bottom: 2px solid var(--acc);
 }
 .hisab-content {
   padding: 14px 16px;
@@ -675,9 +599,6 @@ body.light .hisab-tabs .tab.active {
   color: #cfcfcf;
   margin-bottom: 4px;
 }
-body.light .field label {
-  color: #222222;
-}
 .field span {
   font-size: 14px;
   color: #fff;
@@ -692,24 +613,11 @@ body.light .field label {
   padding: 6px 2px;
   font-size: 14px;
 }
-body.light .field input {
-  border-bottom: 1px solid rgba(0,0,0,0.4);
-  color: #222222;
-}
-body.light .field select {
-  border-bottom: 1px solid rgba(0,0,0,0.4);
-  color: #222222;
-}
+
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-bottom-color: var(--clr-gold);
-}
-body.light .field input:focus {
-  border-bottom-color: var(--clr-aslB);
-}
-body.light .field select:focus {
-  border-bottom-color: var(--clr-aslB);
+  border-bottom-color: var(--acc);
 }
 
 .btn-process {
@@ -722,15 +630,11 @@ body.light .field select:focus {
   border-radius: 10px;
   position: relative;
   background: rgba(2, 5, 0, 0.3);
-  color: #ffffff;
+  color: var(--text);
   letter-spacing: 2px;
   overflow: hidden;
   transition: color 0.3s ease, background 0.3s ease;
   margin-top: 10px;
-}
-body.light .btn-process {
-  background: rgba(255, 255, 255, 0.7);
-  color: #000000;
 }
 .btn-process::before {
   content: "";
@@ -804,9 +708,6 @@ body.light .btn-process {
   padding: 10px 16px 0;
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
-body.light .kalkulator-tabs {
-  border-bottom: 1px solid rgba(0,0,0,0.2);
-}
 
 .kalkulator-tabs .tab {
   background: none;
@@ -816,16 +717,9 @@ body.light .kalkulator-tabs {
   padding-bottom: 8px;
   cursor: pointer;
 }
-body.light .kalkulator-tabs .tab {
-  color: #222222;
-}
 .kalkulator-tabs .tab.active {
-  color: var(--clr-gold);
-  border-bottom: 2px solid var(--clr-gold);
-}
-body.light .kalkulator-tabs .tab.active {
-  color: var(--clr-aslB);
-  border-bottom: 2px solid var(--clr-aslB);
+  color: var(--acc);
+  border-bottom: 2px solid var(--acc);
 }
 
 .tahlil-table {
@@ -892,17 +786,10 @@ body.light .kalkulator-tabs .tab.active {
     font-size: 30px;
     color: var(--muted);
 }
-body.light .lainnya-icon i {
-    color: #444444;
-}
-
 .lainnya-icon span {
     font-size: 12px;
     color: var(--muted);
     font-weight: 500;
-}
-body.light .lainnya-icon span {
-    color: #444444;
 }
 
 .lainnya-icon:hover {
@@ -910,11 +797,11 @@ body.light .lainnya-icon span {
 }
 
 .lainnya-icon:hover i {
-    color: var(--clr-gold);
+    color: var(--acc);
 }
 
 .lainnya-icon:hover span {
-    color: var(--clr-gold);
+    color: var(--acc);
 }
 
 .download-file {
@@ -931,12 +818,9 @@ body.light .lainnya-icon span {
 
 .download-file h4::before {
   content: "★";
-  color: var(--clr-aslK);
+  color: var(--acc);
   font-size: 1rem;
   margin-right: 5px;
-}
-body.light .download-file h4::before {
-  color: var(--clr-aslB);
 }
 
 .download-file ul {
@@ -955,11 +839,8 @@ body.light .download-file h4::before {
   content: "›";
   position: absolute;
   left: 5px;
-  color: var(--clr-aslK);
+  color: var(--acc);
   font-weight: bold;
-}
-body.light .download-file ul li::before {
-  color: var(--clr-aslB);
 }
 
 .download-file a {
@@ -971,106 +852,9 @@ body.light .download-file ul li::before {
 .download-file p {
   padding-top: 5px;
 }
-body.light .download-file a {
-  color: var(--before-aslB);
-}
 .download-file a:hover {
   color: var(--hover-aslK);
   text-decoration: underline;
-}
-body.light .download-file a:hover {
-  color: var(--hover-aslB);
-}
-
-
-/* === LIGHT MODE === */
-body.light {
-  background: var(--light);
-  color: var(--clr-poek);
-}
-
-body.light .card {
-  background: var(--light);
-}
-
-body.light .sholat-list .row {
-  border-bottom-color: #e1e1e1;
-}
-
-body.light .sholat-list .row b {
-  color: var(--dark);
-}
-
-body.light .sholat-list .row.next b {
-  color: var(--primary);
-}
-
-body.light .countdown {
-  color: var(--dark);
-}
-
-body.light .countdown strong {
-  color: var(--dark);
-}
-
-body.light .calendar-header button {
-  color: var(--dark);
-}
-
-body.light .day {
-  background: #f8f9fa;
-}
-
-body.light .day-name {
-  color: #000;
-}
-
-body.light .day-name.jumat {
-  color: #2d6a4f;
-}
-
-body.light .day.empty {
-  background: transparent;
-  color: #aaa;
-}
-
-body.light .day .hijri,
-body.light .day .pasaran {
-  color: var(--clr-poek);
-}
-
-body.light .day.today {
-  border: 1px solid #ddd;
-}
-
-body.light .day.today .hijri,
-body.light .day.today .pasaran {
-  color: #000;
-}
-
-body.light .day.prev-month,
-body.light .day.next-month {
-  background: #f1f3f4;
-  opacity: 0.6;
-}
-
-body.light .day.ahad .date {
-  color: #e53e3e;
-}
-
-body.light .day-name.ahad {
-  color: #e53e3e;
-}
-
-body.light .footer {
-  background: var(--light);
-  border-color: #eee;
-}
-body.light .footer .menu {
-  color: #444444;
-}
-body.light .footer .menu a{
-  color: #444444;
 }
 
 .islam-row {
@@ -1083,11 +867,6 @@ body.light .footer .menu a{
 .hAgungIslam-label {
     color: #66bb6a;
 }
-
-body.light .hAgungIslam-label {
-    color: #2d6a4f; 
-}
-
 .hAgungIslam-label-value {
     color: #e0e0e0;
     max-width: 200px;
@@ -1134,11 +913,6 @@ body.light .hAgungIslam-label {
     overflow: hidden;
     border: 1px solid #333;
 }
-body.light .custom-modal {
-  background: #f2f2f2;
-  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1)
-  border: 1px solid #333;
-}
 /* Modal Content */
 .modal-content {
     padding: 20px;
@@ -1148,14 +922,8 @@ body.light .custom-modal {
 .modal-masehi-date {
     font-size: 18px;
     font-weight: 500;
-    color: #ffffff;
+    color: var(--text);
     margin-bottom: 4px;
-}
-body.light .modal-masehi-date {
-    color: var(--clr-poek);
-}
-body.light .modal-hijri-date {
-    color: #363636;
 }
 
 .modal-hijri-date {
@@ -1169,10 +937,6 @@ body.light .modal-hijri-date {
     background: #333;
     margin: 12px 0;
 }
-body.light .modal-divider {
-    background: #999;
-}
-
 .modal-pasaran-row {
     display: flex;
     justify-content: space-between;
@@ -1183,16 +947,10 @@ body.light .modal-divider {
 .modal-pasaran-label {
     color: #9e9e9e;
 }
-body.light .modal-pasaran-label {
-    color: #303030;
-}
 
 .modal-pasaran-value {
     color: #e0e0e0;
     font-weight: 500;
-}
-body.light .modal-pasaran-value {
-    color: var(--clr-poek);
 }
 
 /* Libur Row */
@@ -1205,17 +963,10 @@ body.light .modal-pasaran-value {
 .modal-libur-label {
     color: #ef5350;
 }
-body.light .modal-libur-label {
-    color: #d32f2f;
-}
-
 .modal-libur-value {
     color: #e0e0e0;
     max-width: 200px;
     text-align: right;
-}
-body.light .modal-libur-value {
-    color: var(--clr-poek);
 }
 
 /* Close Button */
@@ -1231,40 +982,19 @@ body.light .modal-libur-value {
     cursor: pointer;
     transition: all 0.15s;
 }
-body.light .modal-close-btn {
-    color: #515151;
-    border-top: 1px solid #999;
-}
-
 .modal-close-btn:hover {
     background: #2a2a2a;
     color: #e0e0e0;
 }
 
-body.light .modal-close-btn:hover {
-    background: #cccccc;
-    color: #616161;
-}
-
 .day.national-holiday .date {
     color: #f87171 !important;
 }
-body.light .day.national-holiday .date {
-    color: #d32f2f !important;
-}
-
 .day.islamic-holiday .date {
     color: var(--accent) !important;
 }
-body.light .day.islamic-holiday .date {
-    color: #2d6a4f !important;
-}
-
 .day.jumat .hijri {
     color: var(--accent) !important;
-}
-body.light .day.jumat .hijri {
-    color: #2d6a4f !important;
 }
 
 /* Hover effect */
@@ -1280,38 +1010,7 @@ body.light .day.jumat .hijri {
 
 #namaLokasi {
   margin-top: 5px;
-}
-
-#namaLokasi {
-  /* Pengaturan dasar */
-  white-space: nowrap;
-  display: block;
-  width: 100%;
-  font-size: 14px;
-  font-weight: 600;
-  position: relative;
-  
-  /* Animasi berjalan dari kanan ke kiri */
-  animation: jalanKiri 8s linear infinite;
-}
-
-@keyframes jalanKiri {
-  0% {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  50% {
-    transform: translateX(0%);
-    opacity: 1; /* Separuh hilang di tengah */
-  }
-  90% {
-    opacity: 2;
-  }
-  100% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
+  white-space: nowrap; 
+  font-size: 15px;
+  color:var(--text)
 }
