@@ -3,23 +3,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WarisanNih - Kalkulator Waris</title>
 <link rel="stylesheet" href="warisancss/style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 <header>
   <h1>WarisanNih</h1>
-  <button id="theme">Mode terang</button>
+  <button id="theme"><i class="bi bi-sun"></i></button>
 </header>
 <main>
-<section><div class="two" id="gender"><button data-g="laki" class="on">Mayit laki-laki</button><button data-g="perempuan">Mayit perempuan</button></div></section>
+<section><div class="two" id="gender"><button data-g="laki" class="on">Mayit Lk</button><button data-g="perempuan">Mayit Pr</button></div></section>
 <section><h2>Pilih ahli waris</h2><div class="two" id="tabs"><button data-t="L" class="on"></button><button data-t="P"></button></div><div id="list"></div></section>
 <section><h2>Harta</h2>
 <label class="money">Total harta<input id="harta" inputmode="numeric" placeholder="0"></label>
 <label class="money">Biaya pengurusan<input id="jenazah" inputmode="numeric" placeholder="0"></label>
 <label class="money">Hutang<input id="hutang" inputmode="numeric" placeholder="0"></label>
 <label class="money">Wasiat (maksimal 1/3)<input id="wasiat" inputmode="numeric" placeholder="0"></label></section>
-<button class="go" id="go">Hitung</button>
+<button class="btn-process" id="go">GASSS</button>
 <div id="out" aria-live="polite"></div>
-<div id="jelas" hidden><button id="kembali" class="go">← Kembali ke hasil</button><div id="isi"></div></div>
+<div id="jelas" hidden><button id="kembali" class="btn kem">← Kembali ke hasil</button><div id="isi"></div></div>
 <p style="color:var(--mut)">Belum mencakup cicit, munasakhah, khuntsa, orang hilang, janin, dan dzawil arham. Periksa hasil kepada ahli faraid sebelum membagi harta.</p>
 </main>
   <script src="warisanjs/main.js"></script>

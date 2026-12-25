@@ -15,7 +15,8 @@
   --line:#284039;
   --acc:#19b39a;
   --on:#04201a;
-  --soft:#12342d
+  --soft:#12342d;
+  --ahad:#EF5350; 
 }
 
 :root.light {
@@ -29,7 +30,8 @@
   --line:#d8e4e0;
   --acc:#00806c;
   --on:#fff;
-  --soft:#e2f7f1
+  --soft:#e2f7f1;
+  --ahad:#D32F2F;
 }
 
 :root {
@@ -184,7 +186,7 @@ body {
 }
 
 .day-name.ahad {
-  color:#f87171;
+  color:var(--ahad);
 }
 
 .day.empty {
@@ -196,7 +198,6 @@ body {
   color: var(--muted);
 }
 
-/* matikan absolute kalau kosong */
 .day.empty .date,
 .day.empty .hijri,
 .day.empty .pasaran {
@@ -210,7 +211,6 @@ body {
   padding: 6px;
 }
 
-/* Tanggal Masehi (besar di kanan atas) */
 .day .date {
   position: absolute;
   top: 6px;
@@ -237,7 +237,7 @@ body {
 }
 
 .day.ahad .date {
-  color:#f87171;
+  color:var(--ahad);
 }
 
 .day.today {
@@ -961,7 +961,7 @@ body {
 }
 
 .modal-libur-label {
-    color: #ef5350;
+    color: var(--ahad);
 }
 .modal-libur-value {
     color: #e0e0e0;
@@ -988,7 +988,7 @@ body {
 }
 
 .day.national-holiday .date {
-    color: #f87171 !important;
+    color: var(--ahad) !important;
 }
 .day.islamic-holiday .date {
     color: var(--accent) !important;
@@ -1009,8 +1009,12 @@ body {
 }
 
 #namaLokasi {
-  margin-top: 5px;
   white-space: nowrap; 
   font-size: 15px;
-  color:var(--text)
+  color:var(--text);
+  font-weight:500;
+}
+
+#maps {
+  color: #e74c3c;
 }

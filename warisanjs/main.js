@@ -31,29 +31,29 @@ const ZERO = F(0);
 const ONE = F(1);
 
 const HEIR_FIELDS = [
-  { key: "husband", label: "Suami", i18nKey: "heir_husband", i18nHintKey: "heir_husband_hint", hint: "pasangan pewaris perempuan", icon: "male", iconColor: "male", max: 1, group: "Pasangan", groupKey: "heir_group_pasangan" },
+  { key: "husband", label: "Suami", i18nKey: "heir_husband", i18nHintKey: "heir_husband_hint", hint: "pasangan pewaris Pr.", icon: "male", iconColor: "male", max: 1, group: "Pasangan", groupKey: "heir_group_pasangan" },
   { key: "wives", label: "Istri", i18nKey: "heir_wives", i18nHintKey: "heir_wives_hint", hint: "maksimal 4 istri sah", icon: "female", iconColor: "female", max: 4, group: "Pasangan", groupKey: "heir_group_pasangan" },
-  { key: "father", label: "Ayah", i18nKey: "heir_father", i18nHintKey: "heir_father_hint", hint: "orang tua laki-laki", icon: "elderly", iconColor: "male", max: 1, isBinary: true, group: "Orang tua", groupKey: "heir_group_orangtua" },
-  { key: "mother", label: "Ibu", i18nKey: "heir_mother", i18nHintKey: "heir_mother_hint", hint: "orang tua perempuan", icon: "elderly_woman", iconColor: "female", max: 1, isBinary: true, group: "Orang tua", groupKey: "heir_group_orangtua" },
-  { key: "son", label: "Anak laki-laki", i18nKey: "heir_son", i18nHintKey: "heir_son_hint", hint: "anak kandung", icon: "boy", iconColor: "male", max: 30, group: "Anak", groupKey: "heir_group_anak" },
-  { key: "daughter", label: "Anak perempuan", i18nKey: "heir_daughter", i18nHintKey: "heir_daughter_hint", hint: "anak kandung", icon: "girl", iconColor: "female", max: 30, group: "Anak", groupKey: "heir_group_anak" },
-  { key: "grandson", label: "Cucu laki-laki", i18nKey: "heir_grandson", i18nHintKey: "heir_grandson_hint", hint: "dari anak laki-laki", icon: "boy", iconColor: "male", max: 30, group: "Cucu dan leluhur", groupKey: "heir_group_cucu" },
-  { key: "granddaughter", label: "Cucu perempuan", i18nKey: "heir_granddaughter", i18nHintKey: "heir_granddaughter_hint", hint: "dari anak laki-laki", icon: "girl", iconColor: "female", max: 30, group: "Cucu dan leluhur", groupKey: "heir_group_cucu" },
+  { key: "father", label: "Ayah", i18nKey: "heir_father", i18nHintKey: "heir_father_hint", hint: "orang tua Lk.", icon: "elderly", iconColor: "male", max: 1, isBinary: true, group: "Orang tua", groupKey: "heir_group_orangtua" },
+  { key: "mother", label: "Ibu", i18nKey: "heir_mother", i18nHintKey: "heir_mother_hint", hint: "orang tua Pr.", icon: "elderly_woman", iconColor: "female", max: 1, isBinary: true, group: "Orang tua", groupKey: "heir_group_orangtua" },
+  { key: "son", label: "Anak Lk.", i18nKey: "heir_son", i18nHintKey: "heir_son_hint", hint: "anak kandung", icon: "boy", iconColor: "male", max: 30, group: "Anak", groupKey: "heir_group_anak" },
+  { key: "daughter", label: "Anak Pr.", i18nKey: "heir_daughter", i18nHintKey: "heir_daughter_hint", hint: "anak kandung", icon: "girl", iconColor: "female", max: 30, group: "Anak", groupKey: "heir_group_anak" },
+  { key: "grandson", label: "Cucu Lk.", i18nKey: "heir_grandson", i18nHintKey: "heir_grandson_hint", hint: "dari anak Lk.", icon: "boy", iconColor: "male", max: 30, group: "Cucu dan leluhur", groupKey: "heir_group_cucu" },
+  { key: "granddaughter", label: "Cucu Pr.", i18nKey: "heir_granddaughter", i18nHintKey: "heir_granddaughter_hint", hint: "dari anak Lk.", icon: "girl", iconColor: "female", max: 30, group: "Cucu dan leluhur", groupKey: "heir_group_cucu" },
   { key: "grandfather", label: "Kakek", i18nKey: "heir_grandfather", i18nHintKey: "heir_grandfather_hint", hint: "ayah dari ayah", icon: "elderly", iconColor: "male", max: 1, isBinary: true, group: "Cucu dan leluhur", groupKey: "heir_group_cucu" },
   { key: "grandmother_maternal", label: "Nenek jalur ibu", i18nKey: "heir_grandmother_maternal", i18nHintKey: "heir_grandmother_maternal_hint", hint: "ibu dari ibu", icon: "elderly_woman", iconColor: "female", max: 1, isBinary: true, group: "Cucu dan leluhur", groupKey: "heir_group_cucu" },
   { key: "grandmother_paternal", label: "Nenek jalur ayah", i18nKey: "heir_grandmother_paternal", i18nHintKey: "heir_grandmother_paternal_hint", hint: "ibu dari ayah", icon: "elderly_woman", iconColor: "female", max: 1, isBinary: true, group: "Cucu dan leluhur", groupKey: "heir_group_cucu" },
-  { key: "full_brother", label: "Saudara laki-laki kandung", i18nKey: "heir_full_brother", i18nHintKey: "heir_full_brother_hint", hint: "ayah dan ibu sama", icon: "man", iconColor: "male", max: 30, group: "Saudara", groupKey: "heir_group_saudara" },
-  { key: "full_sister", label: "Saudara perempuan kandung", i18nKey: "heir_full_sister", i18nHintKey: "heir_full_sister_hint", hint: "ayah dan ibu sama", icon: "woman", iconColor: "female", max: 30, group: "Saudara", groupKey: "heir_group_saudara" },
-  { key: "paternal_brother", label: "Saudara laki-laki seayah", i18nKey: "heir_paternal_brother", i18nHintKey: "heir_paternal_brother_hint", hint: "ayah sama", icon: "man", iconColor: "male", max: 30, group: "Saudara", groupKey: "heir_group_saudara" },
-  { key: "paternal_sister", label: "Saudara perempuan seayah", i18nKey: "heir_paternal_sister", i18nHintKey: "heir_paternal_sister_hint", hint: "ayah sama", icon: "woman", iconColor: "female", max: 30, group: "Saudara", groupKey: "heir_group_saudara" },
-  { key: "maternal_brother", label: "Saudara laki-laki seibu", i18nKey: "heir_maternal_brother", i18nHintKey: "heir_maternal_brother_hint", hint: "ibu sama", icon: "man", iconColor: "male", max: 30, group: "Saudara seibu", groupKey: "heir_group_saudara_seibu" },
-  { key: "maternal_sister", label: "Saudara perempuan seibu", i18nKey: "heir_maternal_sister", i18nHintKey: "heir_maternal_sister_hint", hint: "ibu sama", icon: "woman", iconColor: "female", max: 30, group: "Saudara seibu", groupKey: "heir_group_saudara_seibu" },
-  { key: "full_nephew", label: "Keponakan laki-laki kandung", i18nKey: "heir_full_nephew", i18nHintKey: "heir_full_nephew_hint", hint: "anak saudara kandung laki-laki", icon: "person", iconColor: "neutral", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
-  { key: "paternal_nephew", label: "Keponakan laki-laki seayah", i18nKey: "heir_paternal_nephew", i18nHintKey: "heir_paternal_nephew_hint", hint: "anak saudara seayah laki-laki", icon: "person", iconColor: "neutral", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
-  { key: "full_uncle", label: "Paman kandung", i18nKey: "heir_full_uncle", i18nHintKey: "heir_full_uncle_hint", hint: "saudara ayah sekandung", icon: "man", iconColor: "male", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
-  { key: "paternal_uncle", label: "Paman seayah", i18nKey: "heir_paternal_uncle", i18nHintKey: "heir_paternal_uncle_hint", hint: "saudara ayah seayah", icon: "man", iconColor: "male", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
-  { key: "full_cousin", label: "Anak paman kandung", i18nKey: "heir_full_cousin", i18nHintKey: "heir_full_cousin_hint", hint: "laki-laki", icon: "person", iconColor: "neutral", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
-  { key: "paternal_cousin", label: "Anak paman seayah", i18nKey: "heir_paternal_cousin", i18nHintKey: "heir_paternal_cousin_hint", hint: "laki-laki", icon: "person", iconColor: "neutral", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" }
+  { key: "full_brother", label: "S. Lk. kandung", i18nKey: "heir_full_brother", i18nHintKey: "heir_full_brother_hint", hint: "ayah dan ibu sama", icon: "man", iconColor: "male", max: 30, group: "S.", groupKey: "heir_group_S." },
+  { key: "full_sister", label: "S. Pr. kandung", i18nKey: "heir_full_sister", i18nHintKey: "heir_full_sister_hint", hint: "ayah dan ibu sama", icon: "woman", iconColor: "female", max: 30, group: "S.", groupKey: "heir_group_S." },
+  { key: "paternal_brother", label: "S. Lk. seayah", i18nKey: "heir_paternal_brother", i18nHintKey: "heir_paternal_brother_hint", hint: "ayah sama", icon: "man", iconColor: "male", max: 30, group: "S.", groupKey: "heir_group_S." },
+  { key: "paternal_sister", label: "S. Pr. seayah", i18nKey: "heir_paternal_sister", i18nHintKey: "heir_paternal_sister_hint", hint: "ayah sama", icon: "woman", iconColor: "female", max: 30, group: "S.", groupKey: "heir_group_S." },
+  { key: "maternal_brother", label: "S. Lk. seibu", i18nKey: "heir_maternal_brother", i18nHintKey: "heir_maternal_brother_hint", hint: "ibu sama", icon: "man", iconColor: "male", max: 30, group: "S. seibu", groupKey: "heir_group_S._seibu" },
+  { key: "maternal_sister", label: "S. Pr. seibu", i18nKey: "heir_maternal_sister", i18nHintKey: "heir_maternal_sister_hint", hint: "ibu sama", icon: "woman", iconColor: "female", max: 30, group: "S. seibu", groupKey: "heir_group_S._seibu" },
+  { key: "full_nephew", label: "Kep. Lk. kandung", i18nKey: "heir_full_nephew", i18nHintKey: "heir_full_nephew_hint", hint: "anak S. kandung Lk.", icon: "person", iconColor: "neutral", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
+  { key: "paternal_nephew", label: "Kep. Lk. seayah", i18nKey: "heir_paternal_nephew", i18nHintKey: "heir_paternal_nephew_hint", hint: "anak S. seayah Lk.", icon: "person", iconColor: "neutral", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
+  { key: "full_uncle", label: "Paman kandung", i18nKey: "heir_full_uncle", i18nHintKey: "heir_full_uncle_hint", hint: "S. ayah sekandung", icon: "man", iconColor: "male", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
+  { key: "paternal_uncle", label: "Paman seayah", i18nKey: "heir_paternal_uncle", i18nHintKey: "heir_paternal_uncle_hint", hint: "S. ayah seayah", icon: "man", iconColor: "male", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
+  { key: "full_cousin", label: "Anak paman kandung", i18nKey: "heir_full_cousin", i18nHintKey: "heir_full_cousin_hint", hint: "Lk.", icon: "person", iconColor: "neutral", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" },
+  { key: "paternal_cousin", label: "Anak paman seayah", i18nKey: "heir_paternal_cousin", i18nHintKey: "heir_paternal_cousin_hint", hint: "Lk.", icon: "person", iconColor: "neutral", max: 30, group: "Ashabah lanjutan", groupKey: "heir_group_ashabah" }
 ];
 
 const HEIR_LABELS = HEIR_FIELDS.reduce((acc, field) => { acc[field.key] = field.label; return acc; }, {});
@@ -67,7 +67,7 @@ function normalizeCounts(counts, gender) {
   const normalized = { ...emptyCounts(), ...counts };
   Object.keys(normalized).forEach((key) => { normalized[key] = Math.max(0, Math.trunc(Number(normalized[key] || 0))); });
   if (gender === "laki") normalized.husband = 0;
-  if (gender === "perempuan") normalized.wives = 0;
+  if (gender === "Pr.") normalized.wives = 0;
   normalized.husband = Math.min(normalized.husband, 1);
   normalized.wives = Math.min(normalized.wives, 4);
   ["father", "mother", "grandfather", "grandmother_maternal", "grandmother_paternal"].forEach((key) => { normalized[key] = Math.min(normalized[key], 1); });
@@ -178,16 +178,16 @@ function calculateSpecialAkdariyyah(counts, estate, config) {
   const sisterKey = positiveCount(counts, "full_sister") === 1 ? "full_sister" : "paternal_sister";
   addShare(result, "husband", F(9, 27), "Suami mendapat 9/27 pada penyelesaian akdariyyah.", "furudh");
   addShare(result, "mother", F(6, 27), "Ibu mendapat 6/27 pada penyelesaian akdariyyah.", "furudh");
-  addShare(result, "grandfather", F(8, 27), "Kakek dan saudara perempuan digabung lalu dibagi 2:1.", "ashabah");
-  addShare(result, sisterKey, F(4, 27), "Saudara perempuan mendapat bagian setelah penggabungan dengan kakek.", "ashabah");
-  addNotice(result, "Kasus akdariyyah terdeteksi: suami, ibu, kakek, dan satu saudara perempuan.", "warning", "family_restroom");
+  addShare(result, "grandfather", F(8, 27), "Kakek dan S. Pr. digabung lalu dibagi 2:1.", "ashabah");
+  addShare(result, sisterKey, F(4, 27), "S. Pr. mendapat bagian setelah penggabungan dengan kakek.", "ashabah");
+  addNotice(result, "Kasus akdariyyah terdeteksi: suami, ibu, kakek, dan satu S. Pr..", "warning", "family_restroom");
   return finalizeResult(result);
 }
 
 function calculateSpecialMusytarakah(counts, estate, config) {
   const result = baseResult(counts, estate, config);
   result.caseType = "Musytarakah";
-  result.method = "Saudara kandung berbagi 1/3 bersama saudara seibu";
+  result.method = "S. kandung berbagi 1/3 bersama S. seibu";
   addShare(result, "husband", F(1, 2), "Suami mendapat 1/2 karena tidak ada keturunan.", "furudh");
   if (positiveCount(counts, "mother") === 1) {
     addShare(result, "mother", F(1, 6), "Ibu mendapat 1/6 dalam komposisi musytarakah.", "furudh");
@@ -197,7 +197,7 @@ function calculateSpecialMusytarakah(counts, estate, config) {
     if (positiveCount(counts, "grandmother_paternal") > 0) gmKeys.push("grandmother_paternal");
     distributeEqual(result, gmKeys, F(1, 6), "Nenek menggantikan bagian ibu sebesar 1/6.", "furudh");
   }
-  distributeEqual(result, ["maternal_brother", "maternal_sister", "full_brother", "full_sister"], F(1, 3), "Musytarakah: bagian 1/3 dibagi rata antara saudara seibu dan saudara kandung.", "furudh");
+  distributeEqual(result, ["maternal_brother", "maternal_sister", "full_brother", "full_sister"], F(1, 3), "Musytarakah: bagian 1/3 dibagi rata antara S. seibu dan S. kandung.", "furudh");
   addNotice(result, "Kasus musytarakah terdeteksi dan dihitung dengan pendapat jumhur.", "info", "hub");
   return finalizeResult(result);
 }
@@ -228,12 +228,12 @@ function calculateInheritance(input) {
 
 function calculateGrandfather(counts, estate, config) {
   const r = baseResult(counts, estate, config);
-  r.caseType = "Kakek bersama saudara";
+  r.caseType = "Kakek bersama S.";
   const eligible = {};
   ["husband","wives","mother","daughter","granddaughter","grandmother_maternal","grandmother_paternal"].forEach((k) => { eligible[k] = counts[k] > 0; });
-  if (counts.daughter >= 2 && eligible.granddaughter) { eligible.granddaughter = false; addBlocked(r, "granddaughter", "Jatah 2/3 habis oleh anak perempuan."); }
+  if (counts.daughter >= 2 && eligible.granddaughter) { eligible.granddaughter = false; addBlocked(r, "granddaughter", "Jatah 2/3 habis oleh anak Pr.."); }
   if (counts.mother) ["grandmother_maternal","grandmother_paternal"].forEach((k) => { if (counts[k]) addBlocked(r, k, "Terhijab oleh ibu."); });
-  ["maternal_brother","maternal_sister","full_nephew","paternal_nephew","full_uncle","paternal_uncle","full_cousin","paternal_cousin"].forEach((k) => { if (counts[k]) addBlocked(r, k, "Terhijab oleh kakek atau saudara."); });
+  ["maternal_brother","maternal_sister","full_nephew","paternal_nephew","full_uncle","paternal_uncle","full_cousin","paternal_cousin"].forEach((k) => { if (counts[k]) addBlocked(r, k, "Terhijab oleh kakek atau S.."); });
   applyFixedShares(r, eligible, hasDescendant(counts), false, hasFemaleDescendant(counts), rawSiblingCount(counts));
   const fixed = shareSum(Array.from(r.shares.values()));
   const rest = ONE.sub(fixed);
@@ -247,7 +247,7 @@ function calculateGrandfather(counts, estate, config) {
   addShare(r, "grandfather", gf, "Kakek mengambil pilihan terbaik.", "ashabah");
   let left = rest.sub(gf);
   if (!left.gt(ZERO)) left = ZERO;
-  if (counts.full_brother) distributeRatio(r, "full_brother", "full_sister", left, "Sisa untuk saudara kandung.");
+  if (counts.full_brother) distributeRatio(r, "full_brother", "full_sister", left, "Sisa untuk S. kandung.");
   else {
     if (counts.full_sister) {
       const cap = counts.full_sister === 1 ? F(1, 2) : F(2, 3);
@@ -255,7 +255,7 @@ function calculateGrandfather(counts, estate, config) {
       distributeEqual(r, ["full_sister"], full, "Bagian saudari kandung.", "ashabah");
       left = left.sub(full);
     }
-    distributeRatio(r, "paternal_brother", "paternal_sister", left, "Sisa untuk saudara seayah.");
+    distributeRatio(r, "paternal_brother", "paternal_sister", left, "Sisa untuk S. seayah.");
   }
   ["full_brother","full_sister","paternal_brother","paternal_sister"].forEach((k) => { if (counts[k] && !r.shares.has(k)) addBlocked(r, k, "Tidak mendapat sisa.", counts[k]); });
   const total = shareSum(Array.from(r.shares.values()));
@@ -277,7 +277,7 @@ function calculateGeneral(counts, estate, config) {
   // ===== GUARD: Ahli waris yang TIDAK PERNAH terhijab hirman =====
   // Berdasarkan dokumen faraid bagian 6.1:
   // "Tidak pernah terhijab (kecuali ada penghalang mutlak):
-  //  Suami, Istri, Anak laki-laki, Anak perempuan, Ayah, Ibu."
+  //  Suami, Istri, Anak Lk., Anak Pr., Ayah, Ibu."
   // Kode hijab di bawah ini tidak boleh menghilangkan keenam ini dari eligible.
   // Jika ada bug yang menghapus mereka, Baitul Mal akan terpicu secara salah.
   const GUARDED_HEIRS = ["husband", "wives", "son", "daughter", "father", "mother"];
@@ -298,15 +298,15 @@ function calculateGeneral(counts, estate, config) {
   }
   if (positiveCount(counts, "grandson") > 0 && positiveCount(counts, "son") > 0) {
     eligible.grandson = false;
-    addBlocked(result, "grandson", "Terhijab oleh anak laki-laki.", counts.grandson);
+    addBlocked(result, "grandson", "Terhijab oleh anak Lk..", counts.grandson);
   }
   if (positiveCount(counts, "granddaughter") > 0) {
     if (positiveCount(counts, "son") > 0) {
       eligible.granddaughter = false;
-      addBlocked(result, "granddaughter", "Terhijab oleh anak laki-laki.", counts.granddaughter);
+      addBlocked(result, "granddaughter", "Terhijab oleh anak Lk..", counts.granddaughter);
     } else if (positiveCount(counts, "daughter") >= 2 && positiveCount(counts, "grandson") === 0) {
       eligible.granddaughter = false;
-      addBlocked(result, "granddaughter", "Terhijab oleh dua anak perempuan atau lebih tanpa cucu laki-laki.", counts.granddaughter);
+      addBlocked(result, "granddaughter", "Terhijab oleh dua anak Pr. atau lebih tanpa cucu Lk..", counts.granddaughter);
     }
   }
 
@@ -323,7 +323,7 @@ function calculateGeneral(counts, estate, config) {
 
   if (positiveCount(counts, "full_brother") > 0 || positiveCount(counts, "full_sister") > 0) {
     if (maleDescendant || grandparentBlocksSiblings) {
-      const reason = maleDescendant ? "Terhijab oleh keturunan laki-laki." : "Terhijab oleh ayah/kakek.";
+      const reason = maleDescendant ? "Terhijab oleh keturunan Lk.." : "Terhijab oleh ayah/kakek.";
       addBlocked(result, "full_brother", reason, counts.full_brother);
       addBlocked(result, "full_sister", reason, counts.full_sister);
       eligible.full_brother = false;
@@ -335,13 +335,13 @@ function calculateGeneral(counts, estate, config) {
   if (positiveCount(counts, "paternal_brother") > 0 || positiveCount(counts, "paternal_sister") > 0) {
     let reason = "";
     if (maleDescendant || grandparentBlocksSiblings) {
-      reason = maleDescendant ? "Terhijab oleh keturunan laki-laki." : "Terhijab oleh ayah/kakek.";
+      reason = maleDescendant ? "Terhijab oleh keturunan Lk.." : "Terhijab oleh ayah/kakek.";
     } else if (eligible.full_brother && positiveCount(counts, "full_brother") > 0) {
-      reason = "Terhijab oleh saudara laki-laki kandung.";
+      reason = "Terhijab oleh S. Lk. kandung.";
     } else if (fullSisterAsabah) {
-      reason = "Terhijab oleh saudara perempuan kandung yang menjadi ashabah bersama keturunan perempuan.";
+      reason = "Terhijab oleh S. Pr. kandung yang menjadi ashabah bersama keturunan Pr..";
     } else if (eligible.full_sister && positiveCount(counts, "full_sister") >= 2 && positiveCount(counts, "paternal_brother") === 0 && !descendant) {
-      reason = "Terhijab oleh dua saudara perempuan kandung.";
+      reason = "Terhijab oleh dua S. Pr. kandung.";
     }
     if (reason) {
       addBlocked(result, "paternal_brother", reason, counts.paternal_brother);
@@ -375,7 +375,7 @@ function calculateGeneral(counts, estate, config) {
     if (ashabah) {
       if (ashabah.type === "grandfather_siblings") {
         distributeGrandfatherWithSiblings(result, ashabah, residue, config);
-        result.method = "Kakek bersama saudara (Zaid bin Tsabit): kakek memilih terbaik dari muqasamah, 1/3, atau 1/6.";
+        result.method = "Kakek bersama S. (Zaid bin Tsabit): kakek memilih terbaik dari muqasamah, 1/3, atau 1/6.";
       } else {
         distributeAshabah(result, ashabah, residue);
         result.method = "Furudh lalu sisa kepada ashabah terdekat.";
@@ -405,7 +405,7 @@ function calculateGeneral(counts, estate, config) {
 }
 
 function distributeGrandfatherWithSiblings(result, ashabah, residue, config) {
-  result.caseType = "Kakek bersama saudara";
+  result.caseType = "Kakek bersama S.";
   const counts = result.counts;
   const siblingKeys = ashabah.siblingKeys;
 
@@ -427,7 +427,7 @@ function distributeGrandfatherWithSiblings(result, ashabah, residue, config) {
   let gfShare;
   if (best === "muqasamah") {
     gfShare = gfMuqasamah;
-    addNotice(result, `Kakek mendapat bagian muqasamah (berbagi dengan saudara): ${gfShare.toString()} dari sisa.`, "info", "compare_arrows");
+    addNotice(result, `Kakek mendapat bagian muqasamah (berbagi dengan S.): ${gfShare.toString()} dari sisa.`, "info", "compare_arrows");
   } else if (best === "third") {
     gfShare = gfThird;
     addNotice(result, `Kakek mendapat 1/3 dari total harta (lebih baik dari muqasamah).`, "info", "compare_arrows");
@@ -446,11 +446,11 @@ function distributeGrandfatherWithSiblings(result, ashabah, residue, config) {
 
     if ((hasFullBrother || hasPaternalBrother) && siblingKeys.length > 0) {
       if (siblingKeys.includes("full_brother")) {
-        distributeRatio(result, "full_brother", "full_sister", siblingResidue, `Sisa setelah kakek dibagi 2:1 antara saudara kandung.`, "ashabah");
+        distributeRatio(result, "full_brother", "full_sister", siblingResidue, `Sisa setelah kakek dibagi 2:1 antara S. kandung.`, "ashabah");
       } else if (siblingKeys.includes("paternal_brother")) {
-        distributeRatio(result, "paternal_brother", "paternal_sister", siblingResidue, `Sisa setelah kakek dibagi 2:1 antara saudara seayah.`, "ashabah");
+        distributeRatio(result, "paternal_brother", "paternal_sister", siblingResidue, `Sisa setelah kakek dibagi 2:1 antara S. seayah.`, "ashabah");
       } else {
-        distributeEqual(result, siblingKeys, siblingResidue, "Sisa setelah kakek dibagi rata kepada saudara.", "ashabah");
+        distributeEqual(result, siblingKeys, siblingResidue, "Sisa setelah kakek dibagi rata kepada S..", "ashabah");
       }
     } else {
       // Only sisters (full or paternal)
@@ -460,7 +460,7 @@ function distributeGrandfatherWithSiblings(result, ashabah, residue, config) {
         const eachSisterShare = siblingResidue.div(F(totalSisters));
         sisterKeys.forEach(k => {
           const c = positiveCount(counts, k);
-          if (c > 0) addShare(result, k, eachSisterShare.mul(F(c)), "Sisa setelah kakek dibagi rata kepada saudara perempuan.", "ashabah");
+          if (c > 0) addShare(result, k, eachSisterShare.mul(F(c)), "Sisa setelah kakek dibagi rata kepada S. Pr..", "ashabah");
         });
       }
     }
@@ -474,7 +474,7 @@ function applyFixedShares(result, eligible, descendant, maleDescendant, femaleDe
   if (eligible.wives) addShare(result, "wives", descendant ? F(1, 8) : F(1, 4), descendant ? "Istri mendapat 1/8 bersama-sama karena ada keturunan." : "Istri mendapat 1/4 bersama-sama karena tidak ada keturunan.", "furudh");
   if (eligible.mother) {
     const motherShare = descendant || siblingCount >= 2 ? F(1, 6) : F(1, 3);
-    addShare(result, "mother", motherShare, motherShare.eq(F(1, 6)) ? "Ibu mendapat 1/6 karena ada keturunan atau dua saudara lebih." : "Ibu mendapat 1/3 karena tidak ada keturunan dan saudara kurang dari dua.", "furudh");
+    addShare(result, "mother", motherShare, motherShare.eq(F(1, 6)) ? "Ibu mendapat 1/6 karena ada keturunan atau dua S. lebih." : "Ibu mendapat 1/3 karena tidak ada keturunan dan S. kurang dari dua.", "furudh");
   }
   if (eligible.father && descendant) addShare(result, "father", F(1, 6), "Ayah mendapat 1/6 karena ada keturunan.", "furudh");
   if (eligible.grandfather && descendant) addShare(result, "grandfather", F(1, 6), "Kakek mendapat 1/6 karena tidak ada ayah dan ada keturunan.", "furudh");
@@ -486,47 +486,47 @@ function applyFixedShares(result, eligible, descendant, maleDescendant, femaleDe
 
   if (eligible.daughter && positiveCount(counts, "son") === 0) {
     const share = positiveCount(counts, "daughter") === 1 ? F(1, 2) : F(2, 3);
-    addShare(result, "daughter", share, positiveCount(counts, "daughter") === 1 ? "Anak perempuan tunggal mendapat 1/2 tanpa anak laki-laki." : "Dua anak perempuan atau lebih mendapat 2/3 tanpa anak laki-laki.", "furudh");
+    addShare(result, "daughter", share, positiveCount(counts, "daughter") === 1 ? "Anak Pr. tunggal mendapat 1/2 tanpa anak Lk.." : "Dua anak Pr. atau lebih mendapat 2/3 tanpa anak Lk..", "furudh");
   }
 
   if (eligible.granddaughter && positiveCount(counts, "grandson") === 0) {
     if (positiveCount(counts, "daughter") === 0) {
       const share = positiveCount(counts, "granddaughter") === 1 ? F(1, 2) : F(2, 3);
-      addShare(result, "granddaughter", share, positiveCount(counts, "granddaughter") === 1 ? "Cucu perempuan tunggal mendapat 1/2 tanpa anak dan cucu laki-laki." : "Dua cucu perempuan atau lebih mendapat 2/3 tanpa anak dan cucu laki-laki.", "furudh");
+      addShare(result, "granddaughter", share, positiveCount(counts, "granddaughter") === 1 ? "Cucu Pr. tunggal mendapat 1/2 tanpa anak dan cucu Lk.." : "Dua cucu Pr. atau lebih mendapat 2/3 tanpa anak dan cucu Lk..", "furudh");
     } else if (positiveCount(counts, "daughter") === 1) {
-      addShare(result, "granddaughter", F(1, 6), "Cucu perempuan mendapat 1/6 untuk melengkapi bagian keturunan perempuan menjadi 2/3.", "furudh");
+      addShare(result, "granddaughter", F(1, 6), "Cucu Pr. mendapat 1/6 untuk melengkapi bagian keturunan Pr. menjadi 2/3.", "furudh");
     }
   }
 
   const maternalSiblingCount = (eligible.maternal_brother ? positiveCount(counts, "maternal_brother") : 0) + (eligible.maternal_sister ? positiveCount(counts, "maternal_sister") : 0);
   if (maternalSiblingCount > 0) {
-    distributeEqual(result, ["maternal_brother", "maternal_sister"], maternalSiblingCount === 1 ? F(1, 6) : F(1, 3), maternalSiblingCount === 1 ? "Saudara seibu tunggal mendapat 1/6." : "Dua saudara seibu atau lebih mendapat 1/3 dibagi rata.", "furudh");
+    distributeEqual(result, ["maternal_brother", "maternal_sister"], maternalSiblingCount === 1 ? F(1, 6) : F(1, 3), maternalSiblingCount === 1 ? "S. seibu tunggal mendapat 1/6." : "Dua S. seibu atau lebih mendapat 1/3 dibagi rata.", "furudh");
   }
 
   if (eligible.full_sister && positiveCount(counts, "full_brother") === 0 && !descendant) {
     const share = positiveCount(counts, "full_sister") === 1 ? F(1, 2) : F(2, 3);
-    addShare(result, "full_sister", share, positiveCount(counts, "full_sister") === 1 ? "Saudara perempuan kandung tunggal mendapat 1/2 pada kasus kalalah." : "Dua saudara perempuan kandung atau lebih mendapat 2/3 pada kasus kalalah.", "furudh");
+    addShare(result, "full_sister", share, positiveCount(counts, "full_sister") === 1 ? "S. Pr. kandung tunggal mendapat 1/2 pada kasus kalalah." : "Dua S. Pr. kandung atau lebih mendapat 2/3 pada kasus kalalah.", "furudh");
   }
 
   if (eligible.paternal_sister && positiveCount(counts, "paternal_brother") === 0 && !descendant) {
     if (!eligible.full_sister || positiveCount(counts, "full_sister") === 0) {
       const share = positiveCount(counts, "paternal_sister") === 1 ? F(1, 2) : F(2, 3);
-      addShare(result, "paternal_sister", share, positiveCount(counts, "paternal_sister") === 1 ? "Saudara perempuan seayah tunggal mendapat 1/2 pada kasus kalalah." : "Dua saudara perempuan seayah atau lebih mendapat 2/3 pada kasus kalalah.", "furudh");
+      addShare(result, "paternal_sister", share, positiveCount(counts, "paternal_sister") === 1 ? "S. Pr. seayah tunggal mendapat 1/2 pada kasus kalalah." : "Dua S. Pr. seayah atau lebih mendapat 2/3 pada kasus kalalah.", "furudh");
     } else if (positiveCount(counts, "full_sister") === 1) {
-      addShare(result, "paternal_sister", F(1, 6), "Saudara perempuan seayah mendapat 1/6 bersama satu saudara perempuan kandung.", "furudh");
+      addShare(result, "paternal_sister", F(1, 6), "S. Pr. seayah mendapat 1/6 bersama satu S. Pr. kandung.", "furudh");
     }
   }
 }
 
 function findAshabah(counts, eligible, descendant, maleDescendant, femaleDescendant) {
   if (eligible.son && positiveCount(counts, "son") > 0) {
-    return { rank: 1, type: "ratio", maleKey: "son", femaleKey: "daughter", basis: "Anak laki-laki menjadi ashabah; anak perempuan bersamanya mendapat 2:1." };
+    return { rank: 1, type: "ratio", maleKey: "son", femaleKey: "daughter", basis: "Anak Lk. menjadi ashabah; anak Pr. bersamanya mendapat 2:1." };
   }
   if (eligible.grandson && positiveCount(counts, "grandson") > 0) {
-    return { rank: 2, type: "ratio", maleKey: "grandson", femaleKey: "granddaughter", basis: "Cucu laki-laki dari anak laki-laki menjadi ashabah; cucu perempuan bersamanya mendapat 2:1." };
+    return { rank: 2, type: "ratio", maleKey: "grandson", femaleKey: "granddaughter", basis: "Cucu Lk. dari anak Lk. menjadi ashabah; cucu Pr. bersamanya mendapat 2:1." };
   }
   if (eligible.father && positiveCount(counts, "father") > 0 && !maleDescendant) {
-    return { rank: 3, type: "single", key: "father", basis: descendant ? "Ayah mengambil sisa setelah bagian keturunan perempuan." : "Ayah mengambil seluruh sisa sebagai ashabah." };
+    return { rank: 3, type: "single", key: "father", basis: descendant ? "Ayah mengambil sisa setelah bagian keturunan Pr.." : "Ayah mengambil seluruh sisa sebagai ashabah." };
   }
   if (eligible.grandfather && positiveCount(counts, "grandfather") > 0 && !maleDescendant) {
     // Only consider siblings that are still eligible (not blocked by hijab)
@@ -541,25 +541,25 @@ function findAshabah(counts, eligible, descendant, maleDescendant, femaleDescend
         if (eligible.paternal_brother && positiveCount(counts, "paternal_brother") > 0) siblingKeys.push("paternal_brother");
         if (eligible.paternal_sister && positiveCount(counts, "paternal_sister") > 0) siblingKeys.push("paternal_sister");
       }
-      return { rank: 4, type: "grandfather_siblings", key: "grandfather", siblingKeys, basis: "Kakek bersama saudara dengan perbandingan terbaik." };
+      return { rank: 4, type: "grandfather_siblings", key: "grandfather", siblingKeys, basis: "Kakek bersama S. dengan perbandingan terbaik." };
     }
-    return { rank: 4, type: "single", key: "grandfather", basis: descendant ? "Kakek mengambil sisa setelah bagian keturunan perempuan." : "Kakek mengambil seluruh sisa sebagai ashabah." };
+    return { rank: 4, type: "single", key: "grandfather", basis: descendant ? "Kakek mengambil sisa setelah bagian keturunan Pr.." : "Kakek mengambil seluruh sisa sebagai ashabah." };
   }
   if (eligible.full_brother && positiveCount(counts, "full_brother") > 0) {
-    return { rank: 5, type: "ratio", maleKey: "full_brother", femaleKey: "full_sister", basis: "Saudara kandung menjadi ashabah dengan perbandingan laki-laki dua bagian." };
+    return { rank: 5, type: "ratio", maleKey: "full_brother", femaleKey: "full_sister", basis: "S. kandung menjadi ashabah dengan perbandingan Lk. dua bagian." };
   }
   if (eligible.full_sister && positiveCount(counts, "full_sister") > 0 && femaleDescendant && !maleDescendant) {
-    return { rank: 5, type: "equal", keys: ["full_sister"], basis: "Saudara perempuan kandung menjadi ashabah bersama keturunan perempuan." };
+    return { rank: 5, type: "equal", keys: ["full_sister"], basis: "S. Pr. kandung menjadi ashabah bersama keturunan Pr.." };
   }
   if (eligible.paternal_brother && positiveCount(counts, "paternal_brother") > 0) {
-    return { rank: 6, type: "ratio", maleKey: "paternal_brother", femaleKey: "paternal_sister", basis: "Saudara seayah menjadi ashabah dengan perbandingan laki-laki dua bagian." };
+    return { rank: 6, type: "ratio", maleKey: "paternal_brother", femaleKey: "paternal_sister", basis: "S. seayah menjadi ashabah dengan perbandingan Lk. dua bagian." };
   }
   if (eligible.paternal_sister && positiveCount(counts, "paternal_sister") > 0 && femaleDescendant && !maleDescendant) {
-    return { rank: 6, type: "equal", keys: ["paternal_sister"], basis: "Saudara perempuan seayah menjadi ashabah bersama keturunan perempuan." };
+    return { rank: 6, type: "equal", keys: ["paternal_sister"], basis: "S. Pr. seayah menjadi ashabah bersama keturunan Pr.." };
   }
   const extended = [
-    ["full_nephew", 7, "Keponakan laki-laki kandung mengambil sisa sebagai ashabah."],
-    ["paternal_nephew", 8, "Keponakan laki-laki seayah mengambil sisa sebagai ashabah."],
+    ["full_nephew", 7, "Kep. Lk. kandung mengambil sisa sebagai ashabah."],
+    ["paternal_nephew", 8, "Kep. Lk. seayah mengambil sisa sebagai ashabah."],
     ["full_uncle", 9, "Paman kandung mengambil sisa sebagai ashabah."],
     ["paternal_uncle", 10, "Paman seayah mengambil sisa sebagai ashabah."],
     ["full_cousin", 11, "Anak paman kandung mengambil sisa sebagai ashabah."],
@@ -582,9 +582,9 @@ function distributeAshabah(result, ashabah, residue) {
 function applyRadd(result, residue, config) {
   // ===== FALLBACK TINGKAT 1: Radd ke 8 golongan nasab =====
   // Delapan golongan penerima radd (dokumen bagian 9.2):
-  // Anak perempuan, Cucu perempuan dari ibn, Saudara perempuan kandung,
-  // Saudara perempuan seayah, Ibu, Nenek shahihah,
-  // Saudara perempuan seibu, Saudara laki-laki seibu
+  // Anak Pr., Cucu Pr. dari ibn, S. Pr. kandung,
+  // S. Pr. seayah, Ibu, Nenek shahihah,
+  // S. Pr. seibu, S. Lk. seibu
   // Tidak termasuk: Suami, Istri (hubungan sababiyah), Ayah, Kakek (ashabah).
   const raddKeys = new Set(["daughter", "granddaughter", "mother", "grandmother_maternal", "grandmother_paternal", "maternal_brother", "maternal_sister", "full_sister", "paternal_sister"]);
   const raddRows = Array.from(result.shares.values()).filter((row) => raddKeys.has(row.key));
@@ -700,7 +700,7 @@ let gender='laki',tab='L';const counts={};
 const hidden=k=>k===(gender==='laki'?'husband':'wives');
 function draw(){
 const side=k=>FEMALE.includes(k)?'P':'L';
-for(const b of $('#tabs').children){const t=b.dataset.t;b.className=t===tab?'on':'';b.textContent=(t==='L'?'Laki-laki':'Perempuan')+` (${Object.keys(counts).filter(k=>counts[k]&&side(k)===t).length})`}
+for(const b of $('#tabs').children){const t=b.dataset.t;b.className=t===tab?'on':'';b.textContent=(t==='L'?'Lk.':'Pr.')+` (${Object.keys(counts).filter(k=>counts[k]&&side(k)===t).length})`}
 $('#list').innerHTML=HEIR_FIELDS.filter(f=>side(f.key)===tab&&!hidden(f.key)).map(f=>{const n=counts[f.key]||0;
 return`<div class="row"><input type="checkbox" id="c_${f.key}" data-k="${f.key}" ${n?'checked':''}><label for="c_${f.key}">${f.label}<small lang="ar">${AR[f.key]||''}</small></label>${n&&f.max>1?`<span class="step"><button data-k="${f.key}" data-d="-1" aria-label="Kurangi" ${n<=1?'disabled':''}>−</button><b>${n}</b><button data-k="${f.key}" data-d="1" aria-label="Tambah" ${n>=f.max?'disabled':''}>+</button></span>`:''}</div>`}).join('');
 }
@@ -731,7 +731,7 @@ const furudh=x=>{
 if(akd)return{husband:'1/2',mother:'1/3',grandfather:'1/6'}[x.key]||'1/2';
 const f=fardh[x.basis[0]];
 if(f)return f.toString()+(x.category==='ashabah'?' + Sisa':'');
-if(x.key==='grandfather'&&r.caseType==='Kakek bersama saudara')return x.fraction;
+if(x.key==='grandfather'&&r.caseType==='Kakek bersama S.')return x.fraction;
 const p=pairs.find(p=>p.includes(x.key)&&has(p[0])&&has(p[1]));
 return'Sisa'+(p?`<small>(${x.key===p[0]?2:1} bagian)</small>`:'');
 };
@@ -740,7 +740,7 @@ return{am,awal,base,fardh,furudh,inkisar:inkisar?'Ada':'Tidak Ada',radd:aul?'Aul
 function penjelasan(r,d){
 const sec=(t,isi)=>`<section><h2>${t}</h2>${isi}</section>`;
 const baris=(a,b)=>`<p class="kv"><span>${a}</span><b>${b}</b></p>`;
-const khusus=['Gharawain','Musytarakah','Akdariyyah','Kakek bersama saudara'].includes(r.caseType)?r.caseType:'Tidak Ada';
+const khusus=['Gharawain','Musytarakah','Akdariyyah','Kakek bersama S.'].includes(r.caseType)?r.caseType:'Tidak Ada';
 let h=sec('Rangkuman',baris('Asal masalah awal',d.awal)+baris('Asal masalah akhir',d.am)+baris('Kasus khusus',khusus)+baris('Aul (kelebihan porsi)',d.radd==='Aul'?'Ada':'Tidak Ada')+baris('Radd (pengembalian sisa)',d.radd==='Radd'?'Ada':'Tidak Ada')+baris('Inkisar (siham pecah)',d.inkisar));
 h+=sec('Alasan bagian tiap ahli waris',r.rows.map(x=>`<p><b>${x.label}</b> <span lang="ar">${AR[x.key]||''}</span><br>${x.basis.join(' ')}</p>`).join('')+r.blocked.map(x=>`<p><b>${x.label}</b><br>${x.reason}</p>`).join(''));
 const fr=r.rows.filter(x=>d.fardh[x.basis[0]]);
@@ -770,7 +770,7 @@ for(const[g,xs]of Object.entries(groups)){
   const dua=g==='sisa'&&xs.some(x=>FEMALE.includes(x.key))&&xs.some(x=>!FEMALE.includes(x.key));
   const kepala=xs.reduce((t,x)=>t+x.count*(dua&&!FEMALE.includes(x.key)?2:1),0);
   const sh=shareSum(xs).mul(F(d.base));
-  isi+=`<p>${xs.map(x=>x.count+' '+x.label).join(' + ')}: siham ${sh.toString()} untuk ${kepala} bagian${dua?' (laki-laki dihitung 2)':''}, ${sh.d===1&&sh.n%kepala===0?'habis dibagi':'<b>tidak habis dibagi</b>'}.</p>`;
+  isi+=`<p>${xs.map(x=>x.count+' '+x.label).join(' + ')}: siham ${sh.toString()} untuk ${kepala} bagian${dua?' (Lk. dihitung 2)':''}, ${sh.d===1&&sh.n%kepala===0?'habis dibagi':'<b>tidak habis dibagi</b>'}.</p>`;
 }
 if(d.am%d.base===0)isi+=`<p>Tashih: ${d.base} × ${d.am/d.base} = <b>${d.am}</b>. Semua siham dikalikan ${d.am/d.base}.</p>`;
 akhir+=`<details open><summary>Inkisar (siham pecah dan tashih)</summary>${isi}</details>`;
@@ -791,7 +791,7 @@ const rp=x=>bersih?'Rp '+Math.round(x).toLocaleString('id-ID'):'-';
 const notes=r.notices.map(n=>`<p>${n.text}</p>`).join('')+(num('wasiat')>was?'<p>Wasiat dibatasi 1/3. Kelebihannya perlu izin semua ahli waris.</p>':'');
 out.innerHTML=`<section><h2>Pembagian harta ${rp(bersih)}</h2><div class="box"><div>Radd/Aul<b>${d.radd}</b></div><div>Inkisar<b>${d.inkisar}</b></div><div>AM Awal<b>${d.awal}</b></div></div><p class="am">Asal Masalah (AM) Akhir: ${am}</p><div class="scroll"><table><tr><th>Ahli waris</th><th>Furudh</th><th>Siham</th><th>Hasil</th></tr>${r.rows.map(x=>`<tr><td>${AR[x.key]?x.count+' ':''}${x.label}<small lang="ar">${AR[x.key]||''}</small></td><td>${d.furudh(x)}</td><td>${x.share.n*am/x.share.d}</td><td>${rp(x.amount)}${x.count>1&&bersih?`<small>@ ${rp(x.perPersonAmount)}</small>`:''}</td></tr>`).join('')}</table></div>${notes}</section>`+
 (r.blocked.length?`<section><h2>Terhalang</h2>${r.blocked.map(b=>`<div class="row"><label>${b.label}<small>${b.reason}</small></label></div>`).join('')}</section>`:'');
-out.insertAdjacentHTML('beforeend','<button class="go lihat" id="lihat">Lihat Penjelasan</button>');
+out.insertAdjacentHTML('beforeend','<button class="btn go lihat" id="lihat">Lihat Penjelasan</button>');
 $('#isi').innerHTML=penjelasan(r,d);
 $('#lihat').onclick=()=>{location.hash='penjelasan';tampil(true)};
 out.scrollIntoView({behavior:'smooth'});
@@ -808,6 +808,14 @@ $('#kembali').onclick=()=>{tampil(false);if(location.hash)history.back()};
 draw();
 
 
-function theme(light){document.documentElement.classList.toggle('light',light);$('#theme').textContent=light?'Mode gelap':'Mode terang';try{localStorage.setItem('fp-theme',light?'light':'dark')}catch(e){}}
-$('#theme').onclick=()=>theme(!document.documentElement.classList.contains('light'));
-try{if(localStorage.getItem('fp-theme')==='light')theme(true)}catch(e){}
+function theme(light) {
+  document.documentElement.classList.toggle('light', light);
+  const icon = document.querySelector('#theme i');
+  if (icon) icon.className = light ? 'bi bi-moon' : 'bi bi-sun';
+  try { localStorage.setItem('fp-theme', light ? 'light' : 'dark'); } catch(e) {}
+}
+
+document.getElementById('theme').onclick = () =>
+  theme(!document.documentElement.classList.contains('light'));
+try { theme(localStorage.getItem('fp-theme') === 'light'); }
+catch(e) { theme(false); }
